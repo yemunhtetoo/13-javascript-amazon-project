@@ -1,4 +1,4 @@
-import { cart } from "../data/cart.js";
+import { cart, addToCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 let productsHTML = '';
 products.forEach((product) => {
@@ -52,18 +52,21 @@ products.forEach((product) => {
 `;
 
 });
+
+
+function updateCartQuantity() {
+  let cartQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
+  document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+}
+
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 const addedMessageTimeouts = {};
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
     const { productId } = button.dataset;
-    let matchingItem;
-    cart.forEach((item) => {
-      if (productId === item.productId) {
-        matchingItem = item;
-      }
-    });
-
 
     const quantitySelector = document.querySelector(`.js-quantity-select-${productId}`);
     const quantity = Number(quantitySelector.value);
@@ -72,7 +75,6 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     addedMessage.classList.add('added-to-cart-visible');
 
     const previousTimeout = addedMessageTimeouts[productId];
-
     if (previousTimeout) {
       clearTimeout(previousTimeout)
     }
@@ -80,20 +82,8 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     const timeoutId = setTimeout(() => {
       addedMessage.classList.remove('added-to-cart-visible');
     }, 2000);
-
     addedMessageTimeouts[productId] = timeoutId;
-    if (matchingItem) {
-      matchingItem.quantity += quantity;
-    } else {
-      cart.push({
-        productId,
-        quantity
-      })
-    }
-    let cartQuantity = 0;
-    cart.forEach((item) => {
-      cartQuantity += item.quantity;
-    });
-    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+    addToCart(productId, quantity);
+    updateCartQuantity();
   });
 });
