@@ -1,4 +1,4 @@
-const xhr = new XMLHttpRequest();
+const xhr = new XMLHttpRequest();//will generate new XMLHttpRequest object and assign it to the variable xhr. This object is used to make HTTP requests from JavaScript.
 
 xhr.addEventListener('load', () => {
     console.log(xhr.response);

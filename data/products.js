@@ -7,6 +7,20 @@ export function getProduct(productId) {
   });
   return matchingProduct;
 }
+/*
+export let products = [];
+function loadProducts() {
+  const xhr = new XMLHttpRequest();
+  xhr.addEventListener('load', () => {
+    console.log(xhr.response);
+  })
+  xhr.open('GET', 'https://supersimplebackend.dev/products');
+  xhr.send();
+}
+loadProducts();
+*/
+
+
 
 export const products = [
   {
